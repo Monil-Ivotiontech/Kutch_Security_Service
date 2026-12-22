@@ -1,0 +1,58 @@
+@page
+@{
+    ViewData["Title"] = "Photo & Video Gallery";
+    ViewData["Description"] = "Photos and video of Kutch Security Service personnel – training, drills, deployments and ceremonies.";
+}
+
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Gallery</div>
+        <h1>Photo &amp; Video Gallery</h1>
+        <p>Training, drills, deployments and ceremonies – discipline in every frame.</p>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Watch</span>
+            <h2>KSS in action</h2>
+        </div>
+        <div class="video-frame reveal">
+            <video controls preload="metadata" playsinline aria-label="Kutch Security Service in action">
+                <source src="~/video/kss-in-action.mp4#t=0.5" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="filters" role="tablist" aria-label="Filter photos">
+            <button type="button" class="chip is-on" data-filter="all">All (@SiteData.Gallery.Length)</button>
+            @foreach (var (key, label) in SiteData.GalleryCategories)
+            {
+                var n = SiteData.Gallery.Count(p => p.Category == key);
+                <button type="button" class="chip" data-filter="@key">@label (@n)</button>
+            }
+        </div>
+        <div class="gallery">
+            @foreach (var p in SiteData.Gallery)
+            {
+                <figure data-cat="@p.Category" tabindex="0">
+                    <img src="~/img/thumbs/@p.File" data-full="@Url.Content("~/img/photos/" + p.File)" alt="@p.Caption" loading="lazy" decoding="async" />
+                    <figcaption>@p.Caption</figcaption>
+                </figure>
+            }
+        </div>
+    </div>
+</section>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+    <button type="button" class="lb-close" aria-label="Close">&times;</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button>
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button>
+    <img alt="" />
+    <p></p>
+</div>

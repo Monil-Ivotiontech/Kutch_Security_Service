@@ -1,0 +1,106 @@
+@page
+@{
+    ViewData["Title"] = "About Us";
+    ViewData["Description"] = "About Kutch Security Service – vision, mission, leadership, operational excellence and statutory registrations.";
+}
+
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / About</div>
+        <h1>About Us</h1>
+        <p>Military discipline, professional management and a client-centric approach to security.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split">
+        <div class="reveal">
+            <span class="eyebrow">Company Profile</span>
+            <h2>Led by a veteran Army Colonel</h2>
+            <p>Kutch Security Service is an elite and professionally managed security agency, instituted under the leadership of a veteran Indian Army officer of the rank of Colonel with more than 35 years of experience in security management, surveillance, intelligence, counter-insurgency, fire protection, electronic security systems and risk management.</p>
+            <p>Our foundation rests on discipline, integrity, vigilance, professionalism and operational excellence – values cultivated through decades in demanding security environments. As an elite security force approved by the DGR, Ministry of Defence, Govt. of India, we have built a reputation across Gujarat for dependable service, responsiveness and the ability to adapt to each client's needs.</p>
+            <p>Our clients include Government and Semi-Government organisations, Public Sector Undertakings, industrial establishments, commercial organisations, infrastructure facilities and other critical installations.</p>
+        </div>
+        <div class="photo reveal"><img src="~/img/gallery/logo-wall.jpg" alt="Kutch Security Service emblem at the office" loading="lazy" /></div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap">
+        <div class="vm reveal">
+            <div>
+                <h3><partial name="_Icon" model="@("eye")" /> Our Vision</h3>
+                <blockquote>“To be the most preferred brand in the business of Security and Manpower Services.”</blockquote>
+            </div>
+            <div>
+                <h3><partial name="_Icon" model="@("target")" /> Our Mission</h3>
+                <blockquote>“To establish ourselves as a provider of quick, complete and most satisfactory security services solution for the specific requirements of our clients.”</blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split top">
+        <div class="photo reveal"><img src="~/img/gallery/director.jpg" alt="Director, Kutch Security Service" loading="lazy" /></div>
+        <div class="reveal">
+            <span class="eyebrow">From Our Director</span>
+            <h2>Four pillars of success</h2>
+            <p class="quote">We constantly strive for professional excellence, learning from others as well as from our own experience. Our success mantra depends on the four pillars of <b>Integrity, Commitment, Consistency &amp; Teamwork</b>. We carry our legacy of serving and protecting the nation along each step towards the ultimate goal of creating an environment of trust, safety and prosperity.
+                <cite>— Director, Kutch Security Service</cite>
+            </p>
+            <p>We believe in providing a service with a personal touch – understanding the specific needs of our clients, evaluating their security requirements, rendering advice on security concerns, and providing a practical, viable and efficient solution.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap split top">
+        <div class="reveal">
+            <span class="eyebrow">Operational Excellence</span>
+            <h2>A structured, accountable security ecosystem</h2>
+            <p>Security is not merely deploying personnel at a location. It is a structured, alert, accountable and continuously monitored system, supported by a centralised and professionally managed operations team.</p>
+            <ul class="ticks">
+                @foreach (var p in SiteData.OperationalPoints)
+                {
+                    <li>@p</li>
+                }
+            </ul>
+        </div>
+        <div class="reveal">
+            <span class="eyebrow">A Client-Centric Approach</span>
+            <h2>Effective security begins with understanding you</h2>
+            <p>We work closely with clients to understand their organisation, premises, workforce, assets, processes and risk exposure – then develop customised deployment strategies that maximise effectiveness while maintaining operational efficiency.</p>
+            <p>Our management stays directly involved in client relationships and service delivery, giving you personal attention, prompt access to decision-makers and a clear single point of contact. That is why our client retention is high.</p>
+            <a class="btn btn-dark" href="/Contact">Discuss Your Requirements</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Our People</span>
+            <h2>Trained, turned-out and ready</h2>
+        </div>
+        <partial name="_Strip" model="@(new[] { "parade-1.jpg", "ceremonial-5.jpg", "events-2.jpg", "parade-6.jpg" })" />
+    </div>
+</section>
+
+<section class="section alt" id="compliance">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Statutory Compliance</span>
+            <h2>Licensed, registered and certified</h2>
+            <p>We complete all statutory compliances every month within the specified time, and renew our registrations regularly so that service to clients is never interrupted.</p>
+        </div>
+        <table class="reg reveal">
+            <tbody>
+                @foreach (var (label, value) in SiteData.Registrations)
+                {
+                    <tr><th scope="row">@label</th><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

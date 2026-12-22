@@ -1,0 +1,107 @@
+@page
+@{
+    ViewData["Title"] = "Services & Training";
+    ViewData["Description"] = "Armed guards, ex-servicemen, civilian guards, supervisors, manpower services and technology-enabled security – backed by structured PSARA-compliant training.";
+}
+
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Services</div>
+        <h1>Services &amp; Training</h1>
+        <p>The right combination of trained manpower, supervision, technology and response – customised to your premises.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Our Services</span>
+            <h2>Security personnel for every requirement</h2>
+        </div>
+        <div class="grid-3">
+            @foreach (var s in SiteData.Services)
+            {
+                <article class="card reveal">
+                    <div class="ico"><partial name="_Icon" model="@s.Icon" /></div>
+                    <h3>@s.Title</h3>
+                    <p>@s.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:0">
+    <div class="wrap">
+        <partial name="_Strip" model="@(new[] { "deploy-3.jpg", "deploy-5.jpg", "ceremonial-1.jpg", "deploy-4.jpg" })" />
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap split top">
+        <div class="reveal">
+            <span class="eyebrow">Training Programmes</span>
+            <h2>Physically fit. Mentally alert.</h2>
+            <p>Our trainees condition both body and mind – learning to analyse simple data, use basic technology and keep improving on the job.</p>
+            <ul class="ticks">
+                <li><b>Complete physical &amp; mental training</b> – fitness plus alertness and self-learning.</li>
+                <li><b>Varied methodology</b> – classroom sessions with audio-visual teaching, ground exercises, mock drills and situation-specific tasks.</li>
+                <li><b>Soft skills</b> – basics of corporate etiquette for professional conduct on duty.</li>
+                <li><b>Qualified trainers</b> – mostly former military personnel, compliant with PSARA standards.</li>
+                <li><b>Compliance</b> – affiliated Training Academy registered under PSARA, 2005.</li>
+                <li><b>Facility</b> – tie-up with Max Vigil Training Centre, Ahmedabad, plus on-the-job training at site.</li>
+            </ul>
+        </div>
+        <div class="reveal">
+            <div class="photo"><img src="~/img/gallery/training-hall.jpg" alt="Guards during a training session" loading="lazy" /></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split top">
+        <div class="photo reveal"><img src="~/img/gallery/fire-drill.jpg" alt="Fire-safety drill by KSS personnel" loading="lazy" /></div>
+        <div class="reveal">
+            <span class="eyebrow">Our Personnel</span>
+            <h2>Smart, disciplined and well-equipped</h2>
+            <h3>Attire &amp; equipment</h3>
+            <p>Two sets of quality uniforms, belt, cap with KSS logo and black leather or industrial safety shoes, plus seasonal clothing such as raincoat and jersey. Torches and sticks are provided as deterrence and aids to duty.</p>
+            <h3>Facilities</h3>
+            <p>First-aid kits at duty points and immediate medical attention for patrolling guards. Accommodation is arranged as per requirement.</p>
+            <h3>Discipline</h3>
+            <p>Personnel are instructed to dress smartly, maintain high standards of discipline, show due respect to senior officers, decline hospitality, and strictly follow instructions of KSS and the client establishment.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <partial name="_Strip" model="@(new[] { "training-4.jpg", "training-8.jpg", "training-1.jpg", "training-10.jpg" })" />
+    </div>
+</section>
+
+<section class="section dark">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">On Duty</span>
+            <h2>What our guards do</h2>
+            <p>Standard duties, adapted to each site's post orders.</p>
+        </div>
+        <ul class="ticks reveal" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 40px">
+            @foreach (var d in SiteData.Duties)
+            {
+                <li>@d</li>
+            }
+        </ul>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="wrap">
+        <div>
+            <h2>Let's plan your security deployment</h2>
+            <p>Share your requirements and we'll get back with a tailored proposal.</p>
+        </div>
+        <a class="btn" href="/Contact">Request a Quote</a>
+    </div>
+</section>

@@ -1,0 +1,64 @@
+@page
+@{
+    ViewData["Title"] = "Clients & Sectors";
+    ViewData["Description"] = "Kutch Security Service protects PSUs, power utilities, railways, banks, hotels, airports and more across Gujarat.";
+}
+
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Clients</div>
+        <h1>Clients &amp; Sectors</h1>
+        <p>Trusted by leading public-sector organisations, utilities, banks and hospitality brands.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Sectors</span>
+            <h2>Diverse expertise, one standard of service</h2>
+            <p>Our deployments include Metro Rail projects, oil and pipeline, airports, power generation, transmission and distribution, hotels, education and industry.</p>
+        </div>
+        <div class="chips reveal">
+            @foreach (var s in SiteData.Sectors)
+            {
+                <span class="chip">@s</span>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Our Clients</span>
+            <h2>Organisations we serve</h2>
+        </div>
+        <div class="logos reveal">
+            @foreach (var c in SiteData.Clients)
+            {
+                <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow">At Our Clients' Sites</span>
+            <h2>Deployed across Gujarat</h2>
+        </div>
+        <partial name="_Strip" model="@(new[] { "deploy-3.jpg", "events-6.jpg", "parade-3.jpg", "deploy-8.jpg" })" />
+    </div>
+</section>
+
+<section class="cta">
+    <div class="wrap">
+        <div>
+            <h2>Join the organisations that trust KSS</h2>
+            <p>Speak to our management team about your security needs.</p>
+        </div>
+        <a class="btn" href="/Contact">Contact Us</a>
+    </div>
+</section>

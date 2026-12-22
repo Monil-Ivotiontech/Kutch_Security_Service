@@ -1,0 +1,94 @@
+@page
+@model ContactModel
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["Description"] = "Contact Kutch Security Service, Satellite, Ahmedabad – request a security assessment or quote.";
+    string[] options = { "Armed Guards", "Ex-Servicemen Guards", "Civilian Guards / Bouncers", "Supervisors / Field Officers", "Manpower Services", "CCTV / Electronic Security", "Other" };
+}
+
+<section class="page-hero">
+    <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Contact</div>
+        <h1>Contact Us</h1>
+        <p>Tell us about your premises and requirements – our management team will respond promptly.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap contact-grid">
+        <div class="reveal">
+            <span class="eyebrow">Get in Touch</span>
+            <h2>We'd like to hear from you</h2>
+            <div class="info-item">
+                <div class="ico"><partial name="_Icon" model="@("pin")" /></div>
+                <div><h4>Registered Office</h4>
+                    <address style="font-style:normal">@SiteData.CompanyName<br />@foreach (var l in SiteData.Address) { @l <br /> }</address></div>
+            </div>
+            <div class="info-item">
+                <div class="ico"><partial name="_Icon" model="@("phone")" /></div>
+                <div><h4>Phone</h4>
+                    <a href="tel:@SiteData.Phone1">@SiteData.Phone1 (Office)</a><br />
+                    <a href="tel:+91@SiteData.Mobile1">@SiteData.Mobile1</a>, <a href="tel:+91@SiteData.Mobile2">@SiteData.Mobile2</a>, <a href="tel:+91@SiteData.Mobile3">@SiteData.Mobile3</a></div>
+            </div>
+            <div class="info-item">
+                <div class="ico"><partial name="_Icon" model="@("mail")" /></div>
+                <div><h4>Email</h4>
+                    <a href="mailto:@SiteData.Email1">@SiteData.Email1</a><br />
+                    <a href="mailto:@SiteData.Email2">@SiteData.Email2</a></div>
+            </div>
+            <iframe class="map" loading="lazy" title="Map of Kutch Security Service office"
+                    src="https://www.google.com/maps?q=Nilkanth+Palace,+Anandnagar+Road,+Satellite,+Ahmedabad+380015&output=embed"></iframe>
+        </div>
+
+        <form class="enquiry reveal" method="post">
+            <h3>Send an Enquiry</h3>
+            @if (Model.Success is not null)
+            {
+                <div class="alert" role="status">@Model.Success</div>
+            }
+            <div asp-validation-summary="ModelOnly" class="err"></div>
+            <div class="row2">
+                <div class="field">
+                    <label asp-for="Input.Name">Full name *</label>
+                    <input asp-for="Input.Name" autocomplete="name" required />
+                    <span asp-validation-for="Input.Name" class="err"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Organisation">Organisation</label>
+                    <input asp-for="Input.Organisation" autocomplete="organization" />
+                    <span asp-validation-for="Input.Organisation" class="err"></span>
+                </div>
+            </div>
+            <div class="row2">
+                <div class="field">
+                    <label asp-for="Input.Email">Email *</label>
+                    <input asp-for="Input.Email" type="email" autocomplete="email" required />
+                    <span asp-validation-for="Input.Email" class="err"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Phone">Phone *</label>
+                    <input asp-for="Input.Phone" type="tel" autocomplete="tel" required />
+                    <span asp-validation-for="Input.Phone" class="err"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Requirement">Requirement *</label>
+                <select asp-for="Input.Requirement" required>
+                    <option value="">Select…</option>
+                    @foreach (var o in options)
+                    {
+                        <option value="@o" selected="@(Model.Input.Requirement == o)">@o</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.Requirement" class="err"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Message">Message *</label>
+                <textarea asp-for="Input.Message" required placeholder="Location, number of posts, shifts, any specific concerns…"></textarea>
+                <span asp-validation-for="Input.Message" class="err"></span>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Leave blank <input name="Website" tabindex="-1" autocomplete="off" /></label></div>
+            <button class="btn btn-red" type="submit">Submit Enquiry</button>
+        </form>
+    </div>
+</section>

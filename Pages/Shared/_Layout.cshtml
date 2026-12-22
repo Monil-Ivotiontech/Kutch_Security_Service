@@ -1,0 +1,104 @@
+@{
+    var page = (ViewContext.RouteData.Values["page"] as string ?? "/Index").Trim('/');
+    string Active(string p) => string.Equals(page, p, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var title = ViewData["Title"] as string;
+    var fullTitle = string.IsNullOrEmpty(title) ? $"{SiteData.CompanyName} | {SiteData.Tagline}" : $"{title} | {SiteData.CompanyName}";
+    var desc = ViewData["Description"] as string
+        ?? "Kutch Security Service – an elite, DGR-approved security agency led by a veteran Army Colonel, providing trained security manpower across Gujarat.";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@fullTitle</title>
+    <meta name="description" content="@desc" />
+    <meta name="theme-color" content="#2b2a29" />
+    <link rel="icon" type="image/png" href="~/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="topbar">
+        <div class="wrap">
+            <span><partial name="_Icon" model="@("pin")" /> Satellite, Ahmedabad, Gujarat</span>
+            <span class="topbar-right">
+                <a href="tel:+91@SiteData.Mobile1"><partial name="_Icon" model="@("phone")" /> +91 @SiteData.Mobile1</a>
+                <a href="mailto:@SiteData.Email1"><partial name="_Icon" model="@("mail")" /> @SiteData.Email1</a>
+            </span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="wrap header-in">
+            <a class="brand" href="/" aria-label="@SiteData.CompanyName home">
+                <img src="~/img/logo.png" alt="" width="46" height="45" />
+                <span><strong>KUTCH</strong> SECURITY SERVICE<small>@SiteData.Tagline</small></span>
+            </a>
+            <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+            <nav id="nav" class="nav">
+                <a class="@Active("Index")" href="/">Home</a>
+                <a class="@Active("About")" href="/About">About</a>
+                <a class="@Active("Services")" href="/Services">Services</a>
+                <a class="@Active("Clients")" href="/Clients">Clients</a>
+                <a class="@Active("Gallery")" href="/Gallery">Gallery</a>
+                <a class="btn btn-red btn-sm" href="/Contact">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div>
+                <a class="brand brand-light" href="/">
+                    <img src="~/img/logo.png" alt="" width="46" height="45" />
+                    <span><strong>KUTCH</strong> SECURITY SERVICE<small>@SiteData.Tagline</small></span>
+                </a>
+                <p class="muted">An elite security agency led by a veteran Indian Army Colonel – trained manpower, disciplined supervision and responsive service across Gujarat.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul class="plain">
+                    <li><a href="/About">About Us</a></li>
+                    <li><a href="/Services">Services &amp; Training</a></li>
+                    <li><a href="/Clients">Clients &amp; Sectors</a></li>
+                    <li><a href="/Gallery">Photo Gallery</a></li>
+                    <li><a href="/Contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Registered Office</h4>
+                <address>
+                    @SiteData.CompanyName<br />
+                    @foreach (var l in SiteData.Address) { @l <br /> }
+                </address>
+            </div>
+            <div>
+                <h4>Get in touch</h4>
+                <ul class="plain">
+                    <li><a href="tel:@SiteData.Phone1">@SiteData.Phone1 (O)</a></li>
+                    <li><a href="tel:+91@SiteData.Mobile1">@SiteData.Mobile1</a></li>
+                    <li><a href="tel:+91@SiteData.Mobile2">@SiteData.Mobile2</a></li>
+                    <li><a href="mailto:@SiteData.Email1">@SiteData.Email1</a></li>
+                    <li><a href="mailto:@SiteData.Email2">@SiteData.Email2</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <span>&copy; @DateTime.Now.Year @SiteData.CompanyName. All rights reserved.</span>
+            <span>DGR (Ministry of Defence) approved &middot; PSARA licensed &middot; ISO 9001:2015 &middot; ISO 45001:2018</span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

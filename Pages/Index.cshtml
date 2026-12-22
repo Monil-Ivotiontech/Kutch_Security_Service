@@ -1,0 +1,152 @@
+@page
+@{
+    ViewData["Description"] = "Kutch Security Service – DGR-approved elite security agency led by a veteran Army Colonel. 800+ trained personnel across 250+ locations in Gujarat.";
+    var max = SiteData.Growth.Max(g => g.Crore);
+}
+
+<section class="hero">
+    <div class="hero-slides" aria-hidden="true">
+        @for (var i = 0; i < SiteData.HeroSlides.Length; i++)
+        {
+            <div class="slide@(i == 0 ? " active" : "")" style="background-image:url('@SiteData.HeroSlides[i]')"></div>
+        }
+    </div>
+    <div class="wrap">
+        <div>
+            <span class="eyebrow">DGR-Approved Security Force</span>
+            <h1>Protection with <em>Integrity.</em></h1>
+            <p class="lead">An elite security agency instituted under a veteran Indian Army Colonel with 35+ years of experience – bringing military discipline, trained manpower and responsive supervision to organisations across Gujarat.</p>
+            <div class="cta-row">
+                <a class="btn btn-red" href="/Contact">Request a Security Assessment</a>
+                <a class="btn btn-ghost" href="/Services">Our Services</a>
+            </div>
+        </div>
+        <div class="hero-badge"><img src="~/img/logo.png" alt="Kutch Security Service shield emblem" /></div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="wrap stats-grid">
+        <div class="stat"><b><span data-count="35">35</span><span>+</span></b><small>Years of leadership experience</small></div>
+        <div class="stat"><b><span data-count="800">800</span><span>+</span></b><small>Armed &amp; unarmed personnel</small></div>
+        <div class="stat"><b><span data-count="250">250</span><span>+</span></b><small>Deployment locations</small></div>
+        <div class="stat"><b>₹<span data-count="16.75">16.75</span><span>Cr+</span></b><small>Turnover, FY 2020-21</small></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split">
+        <div class="reveal">
+            <span class="eyebrow">Who We Are</span>
+            <h2>A security partner built on military discipline</h2>
+            <p>Kutch Security Service is a professionally managed security agency with deep experience in security management, surveillance, intelligence, counter-insurgency, fire protection and electronic security systems.</p>
+            <p>We study every client's premises, workforce, assets and risks before designing a customised security framework – the right mix of trained manpower, supervision, technology and response mechanisms.</p>
+            <ul class="ticks">
+                <li>Approved by the DGR, Ministry of Defence, Govt. of India</li>
+                <li>Management-driven service with a single point of contact</li>
+                <li>ISO 9001:2015 and ISO 45001:2018 certified</li>
+            </ul>
+            <a class="btn btn-dark" href="/About">More About Us</a>
+        </div>
+        <div class="photo reveal"><img src="~/img/gallery/director-desk.jpg" alt="Director at the Kutch Security Service office" loading="lazy" /></div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow">What We Offer</span>
+            <h2>Security solutions tailored to you</h2>
+            <p>From armed protection to technology-enabled surveillance, every deployment is designed around the client's actual risk profile.</p>
+        </div>
+        <div class="grid-3">
+            @foreach (var s in SiteData.Services)
+            {
+                <article class="card reveal">
+                    <div class="ico"><partial name="_Icon" model="@s.Icon" /></div>
+                    <h3>@s.Title</h3>
+                    <p>@s.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section dark">
+    <div class="wrap split">
+        <div class="reveal">
+            <span class="eyebrow">Our Market Standing</span>
+            <h2>Steady, consistent growth</h2>
+            <p>Year after year, dependable service delivery has earned us repeat business and a growing share of the market.</p>
+            <div class="bars">
+                @foreach (var g in SiteData.Growth)
+                {
+                    <div class="bar-row">
+                        <span>@g.Year</span>
+                        <div class="bar-track"><div class="bar-fill" style="--w:@((g.Crore / max * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div></div>
+                        <b>₹@g.Crore.ToString("0.00")Cr+</b>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="reveal">
+            <span class="eyebrow">Sectors We Protect</span>
+            <div class="chips" style="margin-top:10px">
+                @foreach (var s in SiteData.Sectors)
+                {
+                    <span class="chip">@s</span>
+                }
+            </div>
+            <p style="margin-top:28px">Our clientele spans Government and Semi-Government organisations, PSUs, industrial establishments, infrastructure and critical installations.</p>
+            <a class="btn btn-red" href="/Clients">View Our Clients</a>
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow">In the Field</span>
+            <h2>Discipline you can see</h2>
+            <p>Regular drills, professional training and smartly turned-out guards – at every client site.</p>
+        </div>
+        <div class="showcase reveal">
+            <div class="video-frame">
+                <video controls preload="metadata" playsinline aria-label="Kutch Security Service in action">
+                    <source src="~/video/kss-in-action.mp4#t=0.5" type="video/mp4" />
+                </video>
+            </div>
+            <a class="shot" href="/Gallery"><img src="~/img/thumbs/training-8.jpg" alt="Fire-extinguisher drill" loading="lazy" /><span>Fire-safety drills</span></a>
+            <a class="shot" href="/Gallery"><img src="~/img/thumbs/ceremonial-1.jpg" alt="Ceremonial guard in full dress" loading="lazy" /><span>Ceremonial guards</span></a>
+            <a class="shot" href="/Gallery"><img src="~/img/thumbs/parade-3.jpg" alt="Assembly at a client site" loading="lazy" /><span>Site parades</span></a>
+            <a class="shot" href="/Gallery"><img src="~/img/thumbs/training-4.jpg" alt="Security screening training" loading="lazy" /><span>Screening training</span></a>
+        </div>
+        <p class="center-link reveal"><a class="btn btn-dark" href="/Gallery">View Full Gallery</a></p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head center reveal">
+            <span class="eyebrow">Trusted By</span>
+            <h2>Organisations that rely on KSS</h2>
+        </div>
+        <div class="logos reveal">
+            @foreach (var c in SiteData.Clients.Take(12))
+            {
+                <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="wrap">
+        <div>
+            <h2>Need a security partner you can count on?</h2>
+            <p>Tell us about your premises – we'll design a customised deployment plan.</p>
+        </div>
+        <a class="btn" href="/Contact">Get in Touch</a>
+    </div>
+</section>
+

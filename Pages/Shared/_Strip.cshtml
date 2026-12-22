@@ -1,0 +1,11 @@
+@model string[]
+<div class="strip reveal">
+    @foreach (var file in Model)
+    {
+        var caption = SiteData.Gallery.FirstOrDefault(p => p.File == file)?.Caption ?? "";
+        <figure>
+            <img src="~/img/thumbs/@file" alt="@caption" loading="lazy" decoding="async" />
+            <figcaption>@caption</figcaption>
+        </figure>
+    }
+</div>
