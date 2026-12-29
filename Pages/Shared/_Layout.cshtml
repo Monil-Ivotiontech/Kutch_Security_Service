@@ -13,6 +13,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@fullTitle</title>
     <meta name="description" content="@desc" />
+    @{
+        var canonicalPath = string.IsNullOrEmpty(page) || page == "Index" ? "/" : "/" + page;
+        var canonicalUrl = "https://kutchsecurity.com" + canonicalPath;
+    }
+    <link rel="canonical" href="@canonicalUrl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@SiteData.CompanyName" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@desc" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:image" content="https://kutchsecurity.com/img/gallery/director-desk.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@fullTitle" />
+    <meta name="twitter:description" content="@desc" />
+    <meta name="twitter:image" content="https://kutchsecurity.com/img/gallery/director-desk.jpg" />
     <meta name="theme-color" content="#2b2a29" />
     <link rel="icon" type="image/png" href="~/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
