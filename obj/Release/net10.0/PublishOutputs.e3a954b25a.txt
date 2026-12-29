@@ -1,0 +1,8 @@
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\KutchSecurityService.exe
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\appsettings.Development.json
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\appsettings.json
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\dotnet-tools.json
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\KutchSecurityService.dll
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\KutchSecurityService.deps.json
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\KutchSecurityService.runtimeconfig.json
+D:\Projects\Kutch_Security_Service\obj\Release\net10.0\PubTmp\Out\KutchSecurityService.pdb

@@ -35,8 +35,8 @@ public static class SiteData
 
     public static readonly string[] Sectors =
     {
-        "Thermal Power", "Railways", "Metro", "Banking", "Hotels & Hospitality",
-        "Oil & Gas", "Aviation", "Telecom", "Agriculture"
+        "Power", "Railways", "Metro", "Banking", "Hotels & Hospitality",
+        "Oil & Gas", "Aviation", "Telecom", "Agriculture","Healthcare", "Education"
     };
 
     public static readonly string[] OperationalPoints =
@@ -65,15 +65,9 @@ public static class SiteData
 
     public static readonly (string Label, string Value)[] Registrations =
     {
-        ("PSARA Licence No.", "1111592 / Ahmedabad City"),
         ("GST Registration No.", "24ABFPG6855R1Z2"),
         ("MSME Udyam Registration", "UDYAM-GJ-01-0065106"),
-        ("PF Registration No.", "GJ/RAJ/44454"),
-        ("ESIC Registration No.", "37000048150001018"),
-        ("Labour Licence No.", "Licence/CLRA/GNR/2021/CLL/4"),
         ("Shops Licence No.", "PII/VEJ/09/0000023"),
-        ("Professional Tax No.", "PEC0162541070"),
-        ("TAN No.", "AHMJ04163F"),
         ("ISO 9001:2015", "Quality Management System"),
         ("ISO 45001:2018", "Occupational Health & Safety Management System")
     };
