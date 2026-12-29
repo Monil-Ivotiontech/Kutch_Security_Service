@@ -132,7 +132,7 @@
             <h2>Organisations that rely on KSS</h2>
         </div>
         <div class="logos reveal">
-            @foreach (var c in SiteData.Clients.Take(12))
+            @foreach (var c in SiteData.Clients.Where(c => c.Major))
             {
                 <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
             }

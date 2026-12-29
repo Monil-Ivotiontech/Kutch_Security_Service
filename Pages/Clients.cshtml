@@ -34,12 +34,23 @@
             <span class="eyebrow">Our Clients</span>
             <h2>Organisations we serve</h2>
         </div>
+        <h3>Major Clients</h3>
         <div class="logos reveal">
-            @foreach (var c in SiteData.Clients)
+            @foreach (var c in SiteData.Clients.Where(c => c.Major))
             {
                 <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
             }
         </div>
+        @foreach (var group in SiteData.Clients.GroupBy(c => c.Category))
+        {
+            <h3 style="margin-top:40px">@group.Key</h3>
+            <div class="logos reveal">
+                @foreach (var c in group)
+                {
+                    <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
+                }
+            </div>
+        }
     </div>
 </section>
 
