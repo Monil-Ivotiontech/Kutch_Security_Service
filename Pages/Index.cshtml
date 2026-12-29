@@ -78,16 +78,29 @@
             <span class="eyebrow">Our Market Standing</span>
             <h2>Steady, consistent growth</h2>
             <p>Year after year, dependable service delivery has earned us repeat business and a growing share of the market.</p>
-            <div class="bars">
-                @foreach (var g in SiteData.Growth)
+            @{
+                var pts = SiteData.Growth.Select((g, i) => new {
+                    X = 40 + i * (520.0 / (SiteData.Growth.Length - 1)),
+                    Y = 230 - (g.Crore / max * 190),
+                    g.Year, g.Crore
+                }).ToArray();
+                string F(double v) => v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+                var line = string.Join(" ", pts.Select(pt => $"{F(pt.X)},{F(pt.Y)}"));
+                var area = $"40,240 {line} 560,240";
+            }
+            <svg class="growth-chart" viewBox="0 0 600 280" role="img" aria-label="Turnover growth line graph, FY 2019-20 to FY 2025-26">
+                <polygon points="@area" fill="rgba(200,30,30,.18)" />
+                <polyline points="@line" fill="none" stroke="#e33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+                @foreach (var pt in pts)
                 {
-                    <div class="bar-row">
-                        <span>@g.Year</span>
-                        <div class="bar-track"><div class="bar-fill" style="--w:@((g.Crore / max * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div></div>
-                        <b>₹@g.Crore.ToString("0.00")Cr+</b>
-                    </div>
+                    <circle cx="@F(pt.X)" cy="@F(pt.Y)" r="5" fill="#fff" stroke="#e33" stroke-width="3">
+                        <title>FY @pt.Year: ₹@pt.Crore.ToString("0.00") Cr+</title>
+                    </circle>
+                    @:<text x="@F(pt.X)" y="@F(pt.Y - 14)" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">₹@pt.Crore.ToString("0.00")</text>
+                    @:<text x="@F(pt.X)" y="262" text-anchor="middle" fill="#ccc" font-size="12">@pt.Year</text>
                 }
-            </div>
+            </svg>
+            <p style="color:#ccc;font-size:.9rem">Turnover (₹ Crore+) — FY 2019-20 to FY 2025-26</p>
         </div>
         <div class="reveal">
             <span class="eyebrow">Sectors We Protect</span>
