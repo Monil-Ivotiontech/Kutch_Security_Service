@@ -1,6 +1,6 @@
 namespace KutchSecurityService.Models;
 
-public record Client(string Name, string Logo);
+public record Client(string Name, string Logo, string Category, bool Major = false);
 public record Service(string Icon, string Title, string Description);
 public record Photo(string File, string Caption, string Category);
 
@@ -39,8 +39,7 @@ public static class SiteData
 
     public static readonly string[] Sectors =
     {
-        "Power", "Railways", "Metro", "Banking", "Hotels & Hospitality",
-        "Oil & Gas", "Aviation", "Telecom", "Agriculture","Healthcare", "Education"
+        "Power", "Oil & Gas", "Transportation", "Banking", "Healthcare", "Education", "Manufacturing", "Agriculture & Warehousing", "Hotels & Hospitality", "Telecommunication"
     };
 
     public static readonly string[] OperationalPoints =
@@ -88,49 +87,47 @@ public static class SiteData
 
     public static readonly Client[] Clients =
     {
-        new("Indian Oil Corporation Ltd", "iocl.png"),
-        new("Indian Oil Tanking", "indian-oil-tanking.jpg"),
-        new("Bharat Petroleum", "bpcl.png"),
-        new("Hindustan Petroleum", "hpcl.jpg"),
-        new("Cairn", "cairn.png"),
-        new("GSPC", "gspc.png"),
-        new("NPCIL", "npcil.png"),
-        new("Power Grid Corporation", "powergrid.jpg"),
-        new("GETCO", "getco.png"),
-        new("GSECL", "gsecl.png"),
-        new("GUVNL", "guvnl.png"),
-        new("PGVCL", "pgvcl.jpg"),
-        new("MGVCL", "mgvcl.png"),
-        new("UGVCL", "ugvcl.png"),
-        new("Western Railway", "westernrailway.png"),
-        new("Railway Hospital", "railway-hospital.png"),
-        new("Gandhinagar Railway & Urban Development Corp. (GARUD)", "garud.png"),
-        new("Deendayal Port Authority", "deendayal.png"),
-        new("State Bank of India", "sbi.png"),
-        new("Canara Bank", "canara.png"),
-        new("BSNL", "bsnl.jpg"),
-        new("All India Radio", "air.png"),
-        new("Doordarshan", "doordarshan.png"),
-        new("Income Tax Department", "incometax.png"),
-        new("Kendriya Vidyalaya Sangathan", "kvs.jpg"),
-        new("Directorate General of Training", "dgt.png"),
-        new("ITI", "iti.jpg"),
-        new("RVTI", "rvti.png"),
-        new("CGHS", "cghs.png"),
-        new("ESIC", "esic.png"),
-        new("EPFO", "epfo.png"),
-        new("Airports Authority of India", "aai.png"),
-        new("GIDC", "gidc.png"),
-        new("GMRCL", "gmrcl.jpg"),
-        new("GMRDS", "gmrds.jpg"),
-        new("Central Warehousing Corporation", "cwc.png"),
-        new("Gujarat Mineral Development Corporation", "gmdc.jpg"),
-        new("ISR", "isr.png"),
-        new("HCL", "hcl.jpg"),
-        new("The Leela Palaces, Hotels & Resorts", "leela.png"),
-        new("Lords Hotels & Resorts", "lords.jpg"),
-        new("TerraTech Chemicals", "terratech.jpg"),
-        new("KRIBHCO", "kribhco.png")
+        new("Gujarat Energy Transmission Corporation Limited", "gujarat-energy-transmission-corporation-limited.png", "Power", false),
+        new("Gujarat State Electricity Corporation Limited", "gujarat-state-electricity-corporation-limited.png", "Power", false),
+        new("Gujarat Urja Vikas Nigam Limited", "gujarat-urja-vikas-nigam-limited.png", "Power", true),
+        new("Madhya Gujarat Vij Company Limited", "madhya-gujarat-vij-company-limited.png", "Power", false),
+        new("Nuclear Power Corporation of India Limited", "nuclear-power-corporation-of-india-limited.png", "Power", true),
+        new("Paschim Gujarat Vij Company Limited", "paschim-gujarat-vij-company-limited.jpg", "Power", false),
+        new("Power Grid Corporation of India Limited", "power-grid-corporation-of-india-limited.jpg", "Power", true),
+        new("Uttar Gujarat Vij Company Limited", "uttar-gujarat-vij-company-limited.png", "Power", false),
+        new("Bharat Petroleum Corporation Limited", "bharat-petroleum-corporation-limited.png", "Oil & Gas", true),
+        new("Cairn Energy Limited", "cairn-energy-limited.png", "Oil & Gas", false),
+        new("Gujarat State Petroleum Corporation", "gujarat-state-petroleum-corporation.png", "Oil & Gas", true),
+        new("Hindustan Petroleum Corporation Limited", "hindustan-petroleum-corporation-limited.jpg", "Oil & Gas", false),
+        new("Indian Oil Corporation Limited", "indian-oil-corporation-limited.png", "Oil & Gas", true),
+        new("Indian Oil Tanking", "indian-oil-tanking.jpg", "Oil & Gas", false),
+        new("Airports Authority of India", "airports-authority-of-india.jpg", "Transportation", true),
+        new("Deendayal Port Trust", "deendayal-port-trust.png", "Transportation", true),
+        new("Gandhinagar Railway & Urban Development Corporation Limited", "gandhinagar-railway-urban-development-corporation-limited.png", "Transportation", false),
+        new("Gujarat Metro Rail Corporation Limited", "gujarat-metro-rail-corporation-limited.jpg", "Transportation", true),
+        new("Western Railway", "western-railway.png", "Transportation", false),
+        new("State Bank of India", "state-bank-of-india.png", "Banking", true),
+        new("Central Government Health Scheme", "central-government-health-scheme.png", "Healthcare", false),
+        new("Employees Provident Fund Organisation", "employees-provident-fund-organisation.png", "Healthcare", true),
+        new("Employees' State Insurance Corporation", "employees-state-insurance-corporation.png", "Healthcare", true),
+        new("Indian Railway Health Service Association", "indian-railway-health-service-association.png", "Healthcare", false),
+        new("Central Board of Direct Taxes", "central-board-of-direct-taxes.png", "Education", false),
+        new("Industrial Training Institute", "industrial-training-institute.jpg", "Education", false),
+        new("Institute of Seismological Research", "institute-of-seismological-research.png", "Education", false),
+        new("Kendriya Vidyalaya", "kendriya-vidyalaya.jpg", "Education", false),
+        new("Regional Vocational Training Institute", "regional-vocational-training-institute.png", "Education", false),
+        new("Stone Artisan Park Training Institute", "stone-artisan-park-training-institute.jpg", "Education", false),
+        new("Gujarat Industrial Development Corporation", "gujarat-industrial-development-corporation.jpg", "Manufacturing", true),
+        new("Gujarat Mineral Development Corporation", "gujarat-mineral-development-corporation.jpg", "Manufacturing", false),
+        new("Gujarat Mineral Research and Development Society", "gujarat-mineral-research-and-development-society.jpg", "Manufacturing", false),
+        new("Hindustan Copper Limited", "hindustan-copper-limited.jpg", "Manufacturing", false),
+        new("Terratech Chemicals", "terratech-chemicals.jpg", "Manufacturing", false),
+        new("Central Warehousing Corporation", "central-warehousing-corporation.png", "Agriculture & Warehousing", false),
+        new("Krishak Bharati Cooperative Limited", "krishak-bharati-cooperative-limited.png", "Agriculture & Warehousing", false),
+        new("The Leela Group", "the-leela-group.png", "Hotels & Hospitality", false),
+        new("All India Radio", "all-india-radio.png", "Telecommunication", false),
+        new("Bharat Sanchar Nigam Limited", "bharat-sanchar-nigam-limited.jpg", "Telecommunication", false),
+        new("Doordarshan", "doordarshan.jpg", "Telecommunication", false)
     };
 
     public static readonly (string Key, string Label)[] GalleryCategories =
