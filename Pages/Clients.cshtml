@@ -34,13 +34,6 @@
             <span class="eyebrow">Our Clients</span>
             <h2>Organisations we serve</h2>
         </div>
-        <h3 id="major-clients" style="scroll-margin-top:110px">Major Clients</h3>
-        <div class="logos reveal">
-            @foreach (var c in SiteData.Clients.Where(c => c.Major))
-            {
-                <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
-            }
-        </div>
         @foreach (var group in SiteData.Clients.GroupBy(c => c.Category))
         {
             <h3 id="@group.Key.ToLower().Replace(" ", "-").Replace("&", "and")" style="margin-top:40px;scroll-margin-top:110px">@group.Key</h3>

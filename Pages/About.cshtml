@@ -72,7 +72,32 @@
             <h2>Effective security begins with understanding you</h2>
             <p>We work closely with clients to understand their organisation, premises, workforce, assets, processes and risk exposure – then develop customised deployment strategies that maximise effectiveness while maintaining operational efficiency.</p>
             <p>Our management stays directly involved in client relationships and service delivery, giving you personal attention, prompt access to decision-makers and a clear single point of contact. That is why our client retention is high.</p>
+
+            <h3 style="margin-top:28px">Our Training Programs</h3>
+            <ul class="ticks">
+                <li>Comprehensive Physical and Mental Conditioning</li>
+                <li>Diverse Learning Methodologies</li>
+                <li>Soft Skills and Corporate Etiquette</li>
+                <li>PSARA Qualified Military Veteran Trainers</li>
+                <li>Private Security Agencies (Regulation) Act (PSARA), 2005 registered Training Academy</li>
+            </ul>
             <a class="btn btn-dark" href="/Contact">Discuss Your Requirements</a>
+        </div>
+    </div>
+</section>
+
+
+<section class="section alt">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <span class="eyebrow">Major Clients</span>
+            <h2>Organisations we serve</h2>
+        </div>
+        <div class="logos reveal">
+            @foreach (var c in SiteData.Clients.Where(c => c.Major))
+            {
+                <div class="logo-tile" title="@c.Name"><img src="~/img/clients/@c.Logo" alt="@c.Name" loading="lazy" /></div>
+            }
         </div>
     </div>
 </section>
