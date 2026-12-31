@@ -14,6 +14,8 @@ public static class SiteData
     public const string Mobile1 = "9909921470";
     public const string Mobile2 = "7574828201";
     public const string Mobile3 = "7574827483";
+    // WhatsApp enquiry number (country code + mobile, no + or spaces).
+    public const string WhatsAppNumber = "917574828211";
     public const string Email1 = "contact@kutchsecurity.com";
     public const string Email2 = "kutch.gohil@gmail.com";
     public static readonly string[] Address =
@@ -29,7 +31,7 @@ public static class SiteData
         new("medal", "Ex-Servicemen Guards", "Armed and unarmed guards retired from defence service, for posts that demand combat experience and higher threat awareness."),
         new("people", "Civilian Guards & Bouncers", "Trained civilian security guards and bouncers for regular premises security and event management."),
         new("binoculars", "Supervisors & Field Officers", "Experienced, veteran security supervisors and field officers providing multi-tier supervision at every site."),
-        //new("briefcase", "Manpower Services", "Reliable manpower for housekeeping, drivers, peons and other general facility requirements."),
+        new("briefcase", "Manpower Services", "Reliable manpower for housekeeping, drivers, peons and other general facility requirements."),
         new("camera", "Technology-Enabled Security", "CCTV monitoring and electronic surveillance solutions that complement manpower-based security, wherever required."),
         new("briefcase", "Office Peon & Support Staff", "Document & dispatch management, pantry & hospitality, workplace upkeep and visitor assistance by background-verified, professionally trained support staff."),
         new("check", "Data Entry Operators", "Data digitization & migration, database & CRM management, spreadsheet & ERP entry (Excel, Google Sheets, Tally, SAP) with verification and quality checks."),
