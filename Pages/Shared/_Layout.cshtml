@@ -28,6 +28,29 @@
     <meta name="twitter:title" content="@fullTitle" />
     <meta name="twitter:description" content="@desc" />
     <meta name="twitter:image" content="https://kutchsecurity.com/img/gallery/director-desk.jpg" />
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "LocalBusiness",
+      "@@id": "https://kutchsecurity.com/#business",
+      "name": "@SiteData.CompanyName",
+      "slogan": "@SiteData.Tagline",
+      "url": "https://kutchsecurity.com/",
+      "logo": "https://kutchsecurity.com/img/logo.png",
+      "image": "https://kutchsecurity.com/img/gallery/director-desk.jpg",
+      "telephone": "+91-@SiteData.Mobile1",
+      "email": "@SiteData.Email1",
+      "address": {
+        "@@type": "PostalAddress",
+        "streetAddress": "B-212, Nilkanth Palace, Opp. Seema Hall, Anandnagar Road, Satellite",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "postalCode": "380015",
+        "addressCountry": "IN"
+      },
+      "areaServed": "Gujarat, India"
+    }
+    </script>
     <meta name="theme-color" content="#2b2a29" />
     <link rel="icon" type="image/png" href="~/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,6 +84,7 @@
                 <a class="@Active("Services")" href="/Services">Services</a>
                 <a class="@Active("Clients")" href="/Clients">Clients</a>
                 <a class="@Active("Gallery")" href="/Gallery">Gallery</a>
+                <a href="/Contact">Contact</a>
                 <a class="btn btn-red btn-sm" href="/Contact">Contact Us</a>
             </nav>
         </div>
