@@ -378,3 +378,6 @@ form.enquiry { background: #fff; border: 1px solid var(--line); border-top: 4px 
 @media (max-width: 620px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; } .gallery figcaption { font-size: .75rem; padding: 22px 10px 8px; } }
 
 .growth-chart{width:100%;height:auto;margin-top:18px}
+
+.logos-color .logo-tile img { filter: none; opacity: 1; }
+h3:target + .logos .logo-tile img { filter: none; opacity: 1; }
