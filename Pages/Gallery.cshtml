@@ -41,8 +41,8 @@
             @foreach (var p in SiteData.Gallery)
             {
                 <figure data-cat="@p.Category" tabindex="0">
-                    <img src="~/img/thumbs/@p.File" data-full="@Url.Content("~/img/photos/" + p.File)" alt="@p.Caption" loading="lazy" decoding="async" />
-                    <figcaption>@p.Caption</figcaption>
+                    <img src="~/img/thumbs/@p.File" data-full="@Url.Content("~/img/photos/" + p.File)" alt="@(string.IsNullOrEmpty(p.Caption) ? "Training Center" : p.Caption)" loading="lazy" decoding="async" />
+                    @if (!string.IsNullOrEmpty(p.Caption)) { <figcaption>@p.Caption</figcaption> }
                 </figure>
             }
         </div>
