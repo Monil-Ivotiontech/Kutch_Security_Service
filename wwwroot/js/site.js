@@ -67,6 +67,7 @@
                 document.querySelectorAll('.filters .chip').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
                 var k = btn.getAttribute('data-filter');
                 figs.forEach(function (f) { f.hidden = !(k === 'all' || f.getAttribute('data-cat') === k); });
+                document.querySelector('.gallery').classList.toggle('filtered', k !== 'all');
             });
         });
 
@@ -75,7 +76,7 @@
             idx = (i + v.length) % v.length;
             img.src = v[idx].querySelector('img').getAttribute('data-full');
             img.alt = v[idx].querySelector('img').alt;
-            cap.textContent = v[idx].querySelector('figcaption').textContent + '  (' + (idx + 1) + ' / ' + v.length + ')';
+            cap.textContent = (v[idx].querySelector('figcaption') ? v[idx].querySelector('figcaption').textContent : '') + '  (' + (idx + 1) + ' / ' + v.length + ')';
         };
         var open = function (f) { show(visible().indexOf(f)); lb.classList.add('open'); document.body.style.overflow = 'hidden'; };
         var close = function () { lb.classList.remove('open'); document.body.style.overflow = ''; };
