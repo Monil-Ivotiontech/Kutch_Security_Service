@@ -139,11 +139,22 @@ public static class SiteData
         ("ceremonial", "Ceremonial"),
         ("parade", "Parades"),
         ("events", "Events"),
-        ("office", "Leadership")
+        ("office", "Leadership"),
+        ("training-center", "Training Center")
     };
 
     public static readonly Photo[] Gallery =
     {
+        new("training-center-1.jpg", "", "training-center"),
+        new("training-center-2.jpg", "", "training-center"),
+        new("training-center-3.jpg", "", "training-center"),
+        new("training-center-4.jpg", "", "training-center"),
+        new("training-center-5.jpg", "", "training-center"),
+        new("training-center-6.jpg", "", "training-center"),
+        new("training-center-7.jpg", "", "training-center"),
+        new("training-center-8.jpg", "", "training-center"),
+        new("training-center-9.jpg", "", "training-center"),
+        new("training-center-10.jpg", "", "training-center"),
         new("ahmedabad-metro-gyaspur-depot.jpg", "Ahmedabad Metro Gyaspur Depot", "deploy"),
         new("ahmedabad-metro-office.jpg", "Ahmedabad Metro Office", "deploy"),
         new("amraiwadi-metro-station.jpg", "Amraiwadi Metro Station", "deploy"),
