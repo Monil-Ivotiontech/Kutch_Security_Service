@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Contact Us";
     ViewData["Description"] = "Contact Kutch Security Service, Satellite, Ahmedabad – request a security assessment or quote.";
-    string[] options = { "Armed Guards", "Ex-Servicemen Guards", "Civilian Guards / Bouncers", "Supervisors / Field Officers", "Manpower Services", "CCTV / Electronic Security", "Other" };
+    string[] options = { "Armed Guards", "Ex-Servicemen Guards", "Civilian Guards / Bouncers", "Supervisors / Field Officers", "Manpower Services", "Office Peon & Support Staff", "Data Entry Operators", "Commercial & Office Housekeeping", "Gardening & Landscape Maintenance", "CCTV / Electronic Security", "Other" };
 }
 
 <section class="page-hero">
@@ -87,7 +87,8 @@
                 <span asp-validation-for="Input.Message" class="err"></span>
             </div>
             <div class="hp" aria-hidden="true"><label>Leave blank <input name="Website" tabindex="-1" autocomplete="off" /></label></div>
-            <button class="btn btn-red" type="submit">Submit Enquiry</button>
+            <button class="btn btn-red" type="submit">Send Enquiry on WhatsApp</button>
+            <p class="muted" style="margin-top:10px">This opens WhatsApp with your details filled in — please press Send there so our team receives your enquiry.</p>
         </form>
     </div>
 </section>

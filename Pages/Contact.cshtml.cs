@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
+using KutchSecurityService.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -57,8 +58,22 @@ public class ContactModel : PageModel
         finally { FileLock.Release(); }
 
         _log.LogInformation("New enquiry received from {Name} ({Organisation})", Input.Name, Input.Organisation);
-        Success = "Thank you – your enquiry has been received. Our team will contact you shortly.";
-        return RedirectToPage();
+
+        // Hand the enquiry to WhatsApp so the team actually sees it; the
+        // server-side copy above is only a backup record.
+        var lines = new List<string>
+        {
+            "New enquiry from kutchsecurity.com",
+            $"Name: {Input.Name}",
+        };
+        if (!string.IsNullOrWhiteSpace(Input.Organisation))
+            lines.Add($"Organisation: {Input.Organisation}");
+        lines.Add($"Phone: {Input.Phone}");
+        lines.Add($"Email: {Input.Email}");
+        lines.Add($"Requirement: {Input.Requirement}");
+        lines.Add($"Message: {Input.Message}");
+        var text = Uri.EscapeDataString(string.Join("\n", lines));
+        return Redirect($"https://wa.me/{SiteData.WhatsAppNumber}?text={text}");
     }
 }
 
